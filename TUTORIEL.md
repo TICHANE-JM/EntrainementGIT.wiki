@@ -162,3 +162,47 @@ Nous pouvons également faire la même chose pour le même résultat avec `git d
 
 Dans le diagramme ci-dessous, vous voyez à nouveau les différentes étapes d'un changement et les commandes diff correspondantes.
 
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/7.jpg)
+
+Maintenant que nous sommes sûrs d'avoir effectué le changement souhaité, allez-y et lancez-vous `git push`.
+
+## Succursale
+
+Une autre chose qui rend git génial est le fait que travailler avec des branches est vraiment une partie facile et essentielle de la façon dont vous travaillez avec git.
+
+En fait, nous travaillons sur une branche depuis que nous avons commencé.
+
+Lorsque vous clonez le _référentiel distant_ , votre _environnement_ de développement démarre automatiquement sur la branche principale du _référentiel_, c'est-à-dire master .
+
+>Il y a un mouvement en cours pour que la branche principale cesse d'être appelée _master_ et devienne _tronc_ ou _main_ . Linux, Github et d'autres sociétés adoptent la nouvelle nomenclature. C'est une excellente proposition et totalement alignée sur le mouvement `#BlackLivesMatter`. Vous pouvez en savoir plus en lisant l'article [La vue d'ensemble derrière le changement de nom de la branche principale GitHub](https://dev.to/sylviapap/the-bigger-picture-behind-the-github-master-branch-name-change-35h8) .
+
+La plupart des workflows git insèrent vos modifications à une branche avant de les fusionner ( `merge`) dans _master_ . En règle générale, vous travaillerez seul jusqu'à ce que vous soyez prêt et sûr que vos modifications peuvent être fusionnées dans le _master_ .
+
+> De nombreux gestionnaires de référentiels git tels que _GitLab_ et __GitHub autorisent la protection des branches_ , ce qui signifie que tout le monde ne peut pas simplement pousser ( `push`) les modifications . Le _maître_ est généralement protégé par défaut.
+
+Ne vous inquiétez pas, nous reviendrons sur toutes ces choses plus en détail lorsque nous en aurons besoin.
+
+Pour le moment, nous voulons créer une branche pour apporter quelques modifications. Peut-être que vous voulez juste essayer quelque chose par vous-même et ne pas perturber l'état de fonctionnement de votre branche _master_ , ou vous ne pouvez pas pousser ( `push`) vers _master_ .
+
+Les succursales sont situées dans le référentiel _local_ et _distant_ . Lorsque vous créez une nouvelle branche, le contenu de cette branche sera une copie de la branche sur laquelle vous travaillez actuellement.
+
+Apportons quelques modifications à `Albert.txt`! Que diriez-vous de mettre du texte sur la deuxième ligne ?
+
+Nous voulons partager ce changement, mais pas le mettre tout de suite dans _master_ , alors créons une branche pour lui en utilisant `git branch <branch name>`.
+
+Pour créer une nouvelle branche appelée change_albert, vous pouvez exécuter la commande git branch change_albert.
+
+Cela ajoute la nouvelle branche au _référentiel local_ .
+
+Bien que _votre répertoire de travail_ et votre _zone de travail_ ne se soucient pas vraiment des branches, vous construisez toujours `commit` avec la branche sur laquelle vous vous trouvez actuellement.
+
+Vous pouvez considérer les _branches_ dans git comme des pointeurs, pointant vers une série de commits. Lorsque vous créez un `commit`, vous ajoutez ce vers quoi vous pointez actuellement.
+
+Le simple fait d'ajouter une branche ne vous y amène pas directement, cela crée simplement un pointeur. En fait, l'état actuel de votre _référentiel_ local peut être vu comme un autre pointeur, appelé _HEAD_ , qui pointe vers la branche et le commit sur lesquels vous vous trouvez actuellement.
+
+Si cela semble compliqué, les diagrammes ci-dessous aideront à clarifier un peu les choses :
+
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/8.jpg)
+
+
+
