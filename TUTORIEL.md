@@ -68,3 +68,97 @@ Pour partager vos commits avec _le référentiel distant_ , vous devez les pouss
 
 Après avoir exécuté la commande `git push`, les modifications seront envoyées au _référentiel distant_ . Dans le diagramme ci-dessous, vous voyez l'état après votre `push`.
 
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/6.jpg)
+
+## Faire des changements
+
+Jusqu'à présent, nous venons d'ajouter un nouveau fichier. De toute évidence, la partie la plus intéressante du contrôle de version est la modification des fichiers.
+
+Jetez un oeil au fichier `Albert.txt`.
+Il contient en fait du texte, mais Gilbert.txt ce n'est pas le cas, alors changeons cela et mettons `Salut!! Je suis Gilbert. J'espère que vous allez bien suis nouveau ici..`
+
+Si vous exécutez `git status` maintenant, vous verrez que Gilbert.txt est modifié ( `modified`). Dans cet état, les modifications ne concernent que votre _répertoire de travail_ .
+
+Si vous voulez voir ce qui a changé dans votre _répertoire de travail_, vous pouvez exécuter `git diff` et voir la sortie suivante : 
+```shell
+diff --git a/Gilbert.txt b/Gilbert.txt
+index e69de29..3ed0e1b 100644
+--- a/Bob.txt
++++ b/Bob.txt
+@@ -0,0 +1 @@
+Salut!! Je suis Gilbert. J'espère que vous allez bien suis nouveau ici.
+```
+Allez-y et lancez `git add Gilbert.txt` comme vous l'avez fait avant. Comme nous le savons, cela déplace vos modifications vers la _Staging Area_ .
+
+Je veux voir les modifications que nous venons d'apporter, alors recommençons !!  `git diff`  Vous remarquerez que cette fois la sortie est vide. En effet `git diff` ne fonctionne que sur les modifications apportées à votre _répertoire de travail_ .
+
+Pour montrer quels changements sont déjà dans la _Staging Area_ , nous pouvons exécuter `git diff --staged` et nous verrons la même sortie diff qu'avant.
+
+Je viens de remarquer que nous avons mis deux points d'exclamation après le 'Salut'. Je n'aime pas ça, alors modifions le fichier `Bob.txt` , donc c'est juste "Salut !"
+
+Si nous exécutons maintenant `git status`, nous verrons qu'il y a deux modifications : celle que nous avons déjà envoyée à la _Staging Area_ , où nous avons ajouté du texte, et celle que nous venons de faire, qui se trouve toujours dans le répertoire de travail.
+
+Nous pouvons jeter un coup d'œil à l'écart `git diff` entre le _répertoire de travail_ et ce que nous avons déjà poussé vers la _zone_ de préparation , pour montrer ce qui a changé depuis que nous nous sommes sentis prêts à valider les changements.
+
+```Shell
+diff --git a/Bob.txt b/Bob.txt
+index 8eb57c4..3ed0e1b 100644
+--- a/Bob.txt
++++ b/Bob.txt
+@@ -1 +1 @@
+-Salut!! Je suis Gilbert. J'espère que vous allez bien suis nouveau ici.
++Salut! Je suis Gilbert. J'espère que vous allez bien suis nouveau ici.
+```
+Puisque le changement correspond à ce que nous voulions, exécutons-le pour actualiser l'état actuel du fichier avec `git add Gilbert.txt` .
+
+Nous sommes maintenant prêts à faire un `commit` . J'ai créé le commit `git commit -m "Modification du fichier Gilbert.txt" parce que je sentais que pour un si petit changement, écrire une ligne suffirait.
+
+Comme nous le savons, les modifications se trouvent désormais dans le _référentiel_ local . Nous pouvons toujours vouloir savoir quel changement nous venons de faire et ce qui était là avant.
+
+Nous pouvons le faire en comparant les commits. Chaque commit dans git a un hachage unique par lequel il est référencé.
+
+Je tons un coup d'oeil à `git log` , non seulement nous voyons une liste de tous les commits _hachés_ tels que l'_auteur_ et la _date_, mais nous voyons également l'état de notre référentiel local et les dernières informations locales sur les _branches distantes_.
+
+Pour le moment, `git log` ça ressemble à ça :
+```Shell
+commit 87a4ad48d55e5280aa608cd79e8bce5e13f318dc (HEAD -> master)
+Author: {VOUS} <{VOTRE EMAIL}>
+Date:   Fri Jun 24 16:32:48 2022 -0300
+
+    Modification du fichier Gilbert.txt
+
+commit 8af2ff2a8f7c51e2e52402ecb7332aec39ed540e (origin/master, origin/HEAD)
+Author: {VOUS} <{VOTRE EMAIL}>
+Date:   Fri Jun 24 16:32:48 2022 -0300
+
+    Ajout de Gilbert
+
+commit 71a6a9b299b21e68f9b0c61247379432a0b6007c \1
+Author: Tichane Jean-Michel <tichane.jeanmichel@gmail.com>
+Date:   Fri Jun 24 16:40:08 2022 -0300
+
+    Ajouter Albert
+
+commit ddb869a0c154f6798f0caae567074aecdfa58c46
+Author: Tichane Jean-Michel <tichane.jeanmichel@gmail.com>
+Date:   Fri Jun 24 16:40:08 2022 -0300
+
+
+    Ajout du Wiki du tutorial
+
+   Toutes les modifications apportées au didacticiel sont compressées dans ce commit pour que le journal ne soit pas encombré.
+```
+
+Ici, nous voyons des choses intéressantes:
+* Les deux premiers commits sont faits par moi.
+* Votre commit initial pour ajouter Gilbert est le _HEAD_ actuel de la branche master dans le _Remote Repository_ . Nous reverrons cela lorsque nous parlerons des branches et des modifications à distance.
+* Le dernier commit dans le _référentiel local_ est celui que nous venons de faire et nous connaissons maintenant son hachage.
+
+>Notez que les hachages des commits seront différents pour vous. Si vous voulez savoir exactement comment git arrive à ces ID de révision, jetez un œil [à cet article sur l'anatomie d'un commit]() .
+
+Pour comparer ce commit et le précédent, nous pouvons utiliser `git diff <commit>^!` (Où `^!`indique à git de comparer le commit avec ce qui l'a précédé). Donc dans ce cas on lance `git diff 87a4ad48d55e5280aa608cd79e8bce5e13f318dc^!`.
+
+Nous pouvons également faire la même chose pour le même résultat avec `git diff 8af2ff2a8f7c51e2e52402ecb7332aec39ed540e 87a4ad48d55e5280aa608cd79e8bce5e13f318dc`  pour comparer deux commits. Notez que le format ici est `git diff <commit1> <commit2>`, donc notre nouveau commit2 est le deuxième.
+
+Dans le diagramme ci-dessous, vous voyez à nouveau les différentes étapes d'un changement et les commandes diff correspondantes.
+
