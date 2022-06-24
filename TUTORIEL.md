@@ -211,3 +211,33 @@ Pour basculer vers notre nouvelle branche, vous devrez utiliser le `git checkout
 >Donc, pour construire et basculer `change_albert` vers notre branche nous aurions également pu exécuter `git checkout -b change_albert`. Plus simple, non ?
 
 ![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/9.jpg)
+
+Vous remarquerez que votre _répertoire de travail_ n'a pas changé et le fait que nous ayons modifié `Albert.txt` n'est toujours pas lié à la branche sur laquelle nous nous trouvons. Maintenant, vous pouvez ajouter ( `add`) et apporter `commit` la modification à `Albert.txt`, comme nous l'avons fait dans _master_ auparavant, ce qui déplacera le fichier vers la _zone de transit_ (à ce stade, il n'est pas encore lié à la branche) et enfin "commit" votre modification à la branche `change_albert`.
+
+Il y a juste une chose que vous ne pouvez pas encore faire. Essayez de transférer ( `git push`) vos modifications vers le _référentiel distant_ .
+Vous verrez l'erreur suivante et - comme git est toujours prêt à vous aider - une suggestion sur la façon de résoudre le problème :
+
+> fatal: The current branch change_alice has no upstream branch.
+> To push the current branch and set the remote as upstream, use
+>
+>    git push --set-upstream origin change_albert
+
+Mais nous ne voulons pas le faire aveuglément. Nous sommes ici pour comprendre ce qui se passe réellement. Que sont donc les branches et les _remotes_ en amont ?
+
+Vous vous souvenez quand nous avons cloné _le référentiel distant_ il y a quelque temps ? À ce stade, il ne contenait pas seulement ce tutoriel et `Albert.txt`, mais en fait deux branches.
+
+Lorsque nous avons copié des éléments du référentiel distant dans votre environnement de développement , certaines étapes supplémentaires ont eu lieu sous le capot.
+
+Git a défini _le remote_ de votre _référentiel local_ comme étant le _référentiel distant_ que vous avez cloné et lui a donné le nom par défaut `origin`.
+
+> Votre référentiel local peut suivre plusieurs remotes et elles peuvent avoir des noms différents, mais nous allons nous contenter dans ce didacticiel d' `origin` .
+
+Ensuite, il a copié les deux branches distantes dans votre _référentiel local_ et l'a finalement changé en _maître_ pour vous ( `git checkout`).
+
+Ce faisant, une autre étape implicite a lieu. Lorsque vous créez un nom de branche qui correspond exactement aux branches distantes avec `checkout` , vous obtenez une nouvelle branche _locale_ liée à la branche _distante_ . La branche _distante_ est la branche en _amont_ de votre _local_ .
+
+Dans les diagrammes précédents, vous ne pouvez voir que les branches locales dont vous disposez. Vous pouvez voir cette liste de branches locales en exécutant la commande `git branch`.
+
+Si vous souhaitez également voir les branches distantes connues de votre _référentiel local_ , vous pouvez exécuter `git branch -a` pour toutes les répertorier.
+
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/10.jpg)
