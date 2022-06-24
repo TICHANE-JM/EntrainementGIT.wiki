@@ -1,0 +1,45 @@
+# Vous voulez utiliser git ?
+
+Mais vous ne voulez pas seulement apprendre les commandes, vous voulez comprendre ce que vous utilisez ?
+
+## L'idée
+J'aime avoir des cartes dans ma tête. Je n'écris pas de « cartes mentales » car ce sont des types de diagrammes bien connus. Maintenant, je parle d'avoir des cadres, des structures ou tout type de représentation graphique dans l'esprit. Par exemple, j'ai commencé à apprendre l'addition en imaginant des dés dans ma tête.
+
+J'ai donc préparé quelques dessins. Il n'est pas nécessaire de pouvoir voir les dessins pour comprendre ce post. J'inclus une explication pour chacun d'eux en raison de ma conscience de l'accessibilité.
+
+De plus, dans ce cas, il est très important d'enseigner le vocabulaire. Sinon, ils ne comprendront pas les messages Git. Les dessins sont un bon moyen de les initier à ce vocabulaire.
+
+## Un système de contrôle de version distribué
+
+![image](https://user-images.githubusercontent.com/107214400/175531658-abf92334-63fe-417f-895d-70c80e62f81d.png)
+
+
+Dans l'image ci-dessus, il y a 4 cases. L'un d'eux est isolé, tandis que les trois autres sont regroupés dans ce que j'appellerai l' _environnement de développement_ .
+
+Commençons par ce qui est seul. Le _**référentiel distant**_ est l'endroit où vous envoyez des modifications lorsque vous souhaitez les partager avec d'autres et d'où vous obtenez vos modifications. Si vous avez utilisé d'autres systèmes de contrôle de version, cela n'a rien d'intéressant.
+
+L' _**environnement de développement**_ est ce que vous avez sur votre machine locale. Les trois parties sont votre répertoire de travail , la zone de préparation et le _**référentiel**_ local . Nous en apprendrons plus à leur sujet lorsque nous commencerons à utiliser git
+
+Choisissez un emplacement où vous souhaitez placer votre environnement de développement . Accédez simplement à votre dossier personnel ou à l'endroit où vous souhaitez placer vos projets. Vous n'avez pas besoin de créer un nouveau dossier pour votre environnement de développement .
+
+## Obtenir un référentiel distant
+
+Maintenant, nous voulons prendre un _**référentiel distant**_ et mettre ce qu'il contient sur votre machine.
+
+Nous allons utiliser le référentiel que j'ai fait [https://github.com/TICHANE-JM/EntrainementGIT](https://github.com/TICHANE-JM/EntrainementGIT)
+
+> Pour ce faire, utilisez la commande `git clone https://github.com/TICHANE-JM/entrainementGIT.git`
+>
+> Mais après ce tutoriel vous devrez repousser les modifications apportées dans votre environnement de développement vers le référentiel distant, et github n'autorise pas une personne à le faire dans le référentiel de quelqu'un d'autre, donc la meilleure chose à faire est de le [forker](https://docs.github.com/en/get-started/quickstart/contributing-to-projects) . Il y a un bouton pour le faire dans le coin supérieur droit de cette page.
+
+Maintenant que vous avez déjà une copie de mon _référentiel_ distant dans votre compte github après l'avoir forké , il est temps de l'obtenir sur votre machine.
+
+Pour cela nous utilisons `git clone https://github.com/{Nom_Utilisateur}/EntrainementGit.git`
+
+Comme vous pouvez le voir dans le diagramme ci-dessous, cela copie le _référentiel distant_ à deux endroits, son répertoire de travail et le référentiel local . Vous voyez maintenant comment git est distribué le contrôle de version . Le référentiel local est une copie de _Remote_ et agit exactement comme lui. La seule différence est que vous ne le partagez avec personne.
+![image](https://user-images.githubusercontent.com/107214400/175541054-5b3ab31c-607b-46b4-962e-981ceccf5752.png)
+
+## Ajouter de nouvelles choses
+
+Quelqu'un a-t-il déjà placé un fichier nommé `Albert.txt` dans le _référentiel distant_ . C'est un peu solitaire là-bas, alors créons un nouveau fichier et appelons-le `Gilbert.txt`.
+
