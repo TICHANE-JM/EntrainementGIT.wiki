@@ -57,3 +57,12 @@ Lorsque vous avez ajouté toutes vos modifications (qui est maintenant simplemen
 
 Les modifications que vous avez apportées représentent une partie importante du travail, donc lorsque vous exécutez `git commit`, un éditeur de texte s'ouvre et vous permet d'écrire un message indiquant tout ce que vous venez de faire. Lorsque vous enregistrez et fermez le fichier de message, votre validation est ajoutée au référentiel local .
 
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/4.jpg)
+
+Vous pouvez également ajouter votre message de validation sur la ligne de commande si vous l'appelez `git commit` comme ceci : `git commit -m "Ajouter moi Gilbert s'il vous plaît"`. 
+
+Maintenant, vos modifications se trouvent dans votre référentiel local, qui est un bon endroit pour elles, tant que personne d'autre n'en a besoin ou que vous n'êtes pas encore prêt à les partager.
+Pour partager vos commits avec _le référentiel distant_ , vous devez les pousser ( `push`).
+
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/5.jpg)
+
