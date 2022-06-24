@@ -241,3 +241,33 @@ Dans les diagrammes précédents, vous ne pouvez voir que les branches locales d
 Si vous souhaitez également voir les branches distantes connues de votre _référentiel local_ , vous pouvez exécuter `git branch -a` pour toutes les répertorier.
 
 ![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/10.jpg)
+
+Nous pouvons maintenant exécuter la commande suggérée `git push --set-upstream origin change_albert` et pousser ( `push`) les modifications de notre branche vers une nouveau _remote_ . Cela créera la branche change_albert dans le _référentiel distant_ et définira le nouvel _emplacement_ de `change_albert` pour suivre cette nouvelle branche.
+
+> Il existe une autre option si nous voulons vraiment que notre branche suive quelque chose qui existe déjà dans le _référentiel distant_ . Peut-être qu'un collègue a déjà poussé certains changements alors que nous travaillions sur un problème connexe dans notre branche locale, et nous aimerions intégrer les deux. Ensuite, nous pourrions simplement définir l' _amont_ sur notre branche change_albert en tant que nouveau _remote_ en utilisant `git branch --set-upstream-to=origin/change_albert` puis suivre la branche _remote_ .
+
+Après cela, jetez un œil à votre _référentiel distant_ sur github, votre branche sera là, prête à être vue et utilisée par d'autres.
+
+Nous verrons bientôt comment vous pouvez intégrer les modifications d'autres personnes dans votre environnement de développement, mais nous allons d'abord travailler un peu plus avec les branches, pour introduire tous les concepts qui entrent également en jeu lorsque nous recevons des nouvelles du _référentiel distant _.
+
+## Fusion
+
+Étant donné que vous et tous les autres en général travaillerez sur des branches, nous devons parler de la façon d'obtenir des modifications d'une branche à l'autre en les _fusionnant_ .
+
+Nous venons de modifier le fichier `Albert.txt` sur la branche `change_albert`, et je dirais que nous sommes satisfaits des changements que nous avons apportés.
+
+Si vous exécutez `git checkout master`, ce que `commit` nous avons fait sur l'autre branche ne sera pas là. Pour pousser les modifications vers master, nous devons fusionner ( `merge`) la branche `change_albert` dans master.
+
+Notez que vous fusionnez toujours une branche spécifique avec celle sur laquelle vous vous trouvez actuellement.
+
+## Fusionner en avance rapide
+
+Comme nous avons déjà vérifié le _master_ , nous pouvons maintenant exécuter `git merge change_albert` .
+
+Comme il n'y a pas d'autres modifications en conflit sur `Albert.txt` et que nous n'avons rien changé dans _master_ , cela se passera sans problème dans la soi-disant "fusion" _rapide_ .
+
+Dans les diagrammes ci-dessous, vous pouvez voir que cela signifie simplement que le pointeur principal peut simplement être transmis à l'emplacement de `change_albert` .
+
+Le premier diagramme montre l'état avant notre fusion ( `merge`). Le _master_ est toujours dans le commit dont il était à l'origine, et sur l'autre branche, nous avons fait un autre commit.
+
+
