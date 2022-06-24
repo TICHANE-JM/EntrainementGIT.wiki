@@ -49,4 +49,11 @@ Ce que vous venez de faire est d'ajouter un fichier à votre _répertoire de tra
 
 Pour voir ce qui se passe dans votre répertoire de travail, exécutez `git status`, qui vous indiquera sur quelle branche vous vous trouvez, si votre référentiel local est différent de _Remote_ et des _fichiers suivis_ et non suivis .
 
-Vous verrez `Gilbert.txt` qu'il n'est pas _suivi_ et `git status` vous indique même comment changer cela. Dans la figure ci-dessous, vous pouvez voir ce qui se passe lorsque vous suivez l'astuce et exécutez `git add Gilbert.txt `: Vous avez ajouté le fichier à la _Staging Area_ , où vous collectez toutes les modifications que vous souhaitez inclure dans le _Repository _.
+Vous verrez `Gilbert.txt` qu'il n'est pas _suivi_ et `git status` vous indique même comment changer cela. Dans la figure ci-dessous, vous pouvez voir ce qui se passe lorsque vous suivez l'astuce et exécutez `git add Gilbert.txt `: Vous avez ajouté le fichier à la _Staging Area_ , où vous collectez toutes les modifications que vous souhaitez inclure dans le _Repository_.
+
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/3.jpg)
+
+Lorsque vous avez ajouté toutes vos modifications (qui est maintenant simplement add `Gilbert.txt`), vous êtes prêt à valider ce que vous venez de faire dans le _Local Repository_ .
+
+Les modifications que vous avez apportées représentent une partie importante du travail, donc lorsque vous exécutez `git commit`, un éditeur de texte s'ouvre et vous permet d'écrire un message indiquant tout ce que vous venez de faire. Lorsque vous enregistrez et fermez le fichier de message, votre validation est ajoutée au référentiel local .
+
