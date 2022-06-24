@@ -43,3 +43,8 @@ Comme vous pouvez le voir dans le diagramme ci-dessous, cela copie le _référen
 
 Quelqu'un a-t-il déjà placé un fichier nommé `Albert.txt` dans le _référentiel distant_ . C'est un peu solitaire là-bas, alors créons un nouveau fichier et appelons-le `Gilbert.txt`.
 
+Ce que vous venez de faire est d'ajouter un fichier à votre répertoire de travail . Il existe deux types de fichiers dans votre répertoire de travail : les fichiers suivis , que git connaît, et les fichiers non suivis , que git ne connaît pas (encore).
+
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/2.jpg)
+
+
