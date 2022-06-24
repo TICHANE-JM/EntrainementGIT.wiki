@@ -204,5 +204,10 @@ Si cela semble compliqué, les diagrammes ci-dessous aideront à clarifier un pe
 
 ![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/8.jpg)
 
+Pour basculer vers notre nouvelle branche, vous devrez utiliser le `git checkout change_albert`. ce qui reviens simplement à déplacer _HEAD_ vers la branche que vous spécifiez.
 
+> Si vous souhaitez basculer vers une branche juste après sa création, une option pratique est `-b` disponible pour la commande `checkout`, qui vous permet de faire directement `checkout`  sur une nouvelle branche, vous n'avez donc pas besoin de la créer au préalable.
+>
+>Donc, pour construire et basculer `change_albert` vers notre branche nous aurions également pu exécuter `git checkout -b change_albert`. Plus simple, non ?
 
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/9.jpg)
