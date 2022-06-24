@@ -66,3 +66,5 @@ Pour partager vos commits avec _le référentiel distant_ , vous devez les pouss
 
 ![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/5.jpg)
 
+Après avoir exécuté la commande `git push`, les modifications seront envoyées au _référentiel distant_ . Dans le diagramme ci-dessous, vous voyez l'état après votre `push`.
+
