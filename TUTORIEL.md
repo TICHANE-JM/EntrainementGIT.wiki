@@ -43,8 +43,10 @@ Comme vous pouvez le voir dans le diagramme ci-dessous, cela copie le _référen
 
 Quelqu'un a-t-il déjà placé un fichier nommé `Albert.txt` dans le _référentiel distant_ . C'est un peu solitaire là-bas, alors créons un nouveau fichier et appelons-le `Gilbert.txt`.
 
-Ce que vous venez de faire est d'ajouter un fichier à votre répertoire de travail . Il existe deux types de fichiers dans votre répertoire de travail : les fichiers suivis , que git connaît, et les fichiers non suivis , que git ne connaît pas (encore).
+Ce que vous venez de faire est d'ajouter un fichier à votre _répertoire de travail_ . Il existe deux types de fichiers dans votre répertoire de travail : les fichiers suivis , que git connaît, et les fichiers _non suivis_ , que git ne connaît pas (encore).
 
 ![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/2.jpg)
 
+Pour voir ce qui se passe dans votre répertoire de travail, exécutez `git status`, qui vous indiquera sur quelle branche vous vous trouvez, si votre référentiel local est différent de _Remote_ et des _fichiers suivis_ et non suivis .
 
+Vous verrez `Gilbert.txt` qu'il n'est pas _suivi_ et `git status` vous indique même comment changer cela. Dans la figure ci-dessous, vous pouvez voir ce qui se passe lorsque vous suivez l'astuce et exécutez `git add Gilbert.txt `: Vous avez ajouté le fichier à la _Staging Area_ , où vous collectez toutes les modifications que vous souhaitez inclure dans le _Repository _.
