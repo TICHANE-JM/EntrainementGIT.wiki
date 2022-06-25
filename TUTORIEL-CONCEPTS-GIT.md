@@ -369,6 +369,33 @@ Après le commit, revenez à _master_ , apportez une modification et validez. J'
 
 Comme dans notre exemple de fusion, l'histoire de ces deux branches a divergé en un ancêtre commun, comme vous pouvez le voir dans le diagramme ci-dessous.
 
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/15.jpg)
+
+Maintenant, exécutons-le à nouveau `checkout add_pierre` , prenons le changement qui a été fait dans _master_ et transférons-le à la branche sur laquelle nous travaillons !
+
+Lorsque nous exécutons `git rebase master`, nous basons notre branche `add_pierre` sur l' état actuel de la branche _master_ .
+
+La sortie de cette commande nous donne un bon indice de ce qui se passe :
+
+```Shell
+First, rewinding head to replay your work on top of it...
+Applying: Ajouter Patrick
+```
+
+Comme nous nous en souvenons, _HEAD_ est le pointeur vers le commit actuel sur lequel nous nous trouvons dans notre _Dev Environment_ .
+
+`add_pierre` pointe vers le même endroit  qu'avant le début de la rebase. Pour rebaser, il remonte d'abord à l'ancêtre commun, avant de passer à la tête actuelle de la branche sur laquelle nous voulons nous baser.
+
+Ainsi, le _HEAD_ passe du commit _0cfc1d2_ au commit _7639f4b_ qui se trouve dans le head of _master_ . Ainsi, rebase applique chaque commit que nous avons fait à notre branche `add_pierre`.
+
+Pour être plus exact, ce que git fait après avoir renvoyé le _HEAD_ à l'ancêtre commun des branches, stocke des parties de chaque commit que vous avez fait sur la branche (les modifications `diff` , le texte du commit, l'auteur, etc.).
+
+Après cela, il effectue un `checkout` des derniers commits de la branche sur laquelle vous êtes en train de restructurer, puis applique chacune des modifications stockées en tant **que nouveau commit** par-dessus.
+
+Ainsi, dans notre vue simplifiée d'origine, nous supposerions qu'après la validation `rebase`  , _0cfc1d2_ ne pointe plus vers l'ancêtre commun dans son historique, mais pointe vers le head de _master_ . En fait, le commit _0cfc1d2_ n'existe plus, et la branche `add_pierre` commence par un nouveau commit _0ccaba8_ , qui a le commit le plus récent de _master_ comme ancêtre. Nous avons donné l'impression que la branche `add_pierre` était basée sur le _master_ actuel plutôt que sur une ancienne version, mais ce faisant, nous réécrivons l'historique de la branche. À la fin de ce didacticiel, nous en apprendrons un peu plus sur la façon de réécrire l'histoire et quand il est approprié et inapproprié de le faire.
+
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/16.jpg)
+
 
 
 
