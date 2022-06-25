@@ -270,4 +270,4 @@ Dans les diagrammes ci-dessous, vous pouvez voir que cela signifie simplement qu
 
 Le premier diagramme montre l'état avant notre fusion ( `merge`). Le _master_ est toujours dans le commit dont il était à l'origine, et sur l'autre branche, nous avons fait un autre commit.
 
-
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/11.jpg)
