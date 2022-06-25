@@ -271,3 +271,24 @@ Dans les diagrammes ci-dessous, vous pouvez voir que cela signifie simplement qu
 Le premier diagramme montre l'état avant notre fusion ( `merge`). Le _master_ est toujours dans le commit dont il était à l'origine, et sur l'autre branche, nous avons fait un autre commit.
 
 ![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/11.jpg)
+
+Le deuxième diagramme montre ce qui a changé avec notre `merge`.
+
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/12.jpg)
+
+## Fusionner des branches divergentes
+
+Essayons quelque chose de plus complexe.
+
+Ajoutez du texte , une ligne dans `Gilbert.txt` sur master et validez.
+
+Ensuite, exécutez `git checkout change_albert`, modifiez `Albert.txt` et validez.
+
+Dans le diagramme ci-dessous, vous pouvez voir à quoi ressemble maintenant notre historique de validation. _Master_ et `change_albert` proviennent du même commit, mais ils ont depuis _divergé_ , chacun ayant son propre commit supplémentaire.
+
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/13.jpg)
+
+
+
+
+
