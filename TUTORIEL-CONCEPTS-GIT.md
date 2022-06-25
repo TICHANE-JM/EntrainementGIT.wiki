@@ -396,11 +396,29 @@ Ainsi, dans notre vue simplifiée d'origine, nous supposerions qu'après la vali
 
 ![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/16.jpg)
 
+`Rebase` est un outil incroyablement puissant lorsque vous travaillez sur votre propre branche de développement, qui est basée sur une branche partagée, par exemple _master_ .
 
+En utilisant rebase, vous pouvez vous assurer que vous intégrez fréquemment les changements que d'autres personnes font et poussent à master , tout en maintenant un historique linéaire propre qui vous permet de faire une `fast-forward merge` fusion rapide ( ) quand vient le temps de mettre votre travail sur la branche partagée .
 
+Garder un historique linéaire rend également la lecture ou la visualisation (en essayant `git log --graph` ou en jetant un coup d'œil à la vue de branche de _GitHub_ ou _GitLab_ ) du journal de validation beaucoup plus agréable que d'avoir un historique plein de validations de _fusion_ , en utilisant souvent le texte par défaut.
 
+## Résoudre les conflits
 
+Comme avec un `merge`, vous pouvez avoir des conflits si vous avez deux commits modifiant les mêmes parties d'un fichier.
 
+Cependant, lorsque vous rencontrez un conflit au cours d'un conflit, vous ne le résolvez pas dans un _commit de fusion supplémentaire_ avec `rebase`  , mais vous pouvez simplement le résoudre dans le commit en cours d'application. Encore une fois, basez vos modifications directement sur l'état actuel de la branche d'origine.
 
+La résolution des conflits pour `rebase` est très similaire à ce que vous feriez pour un `merge`, consultez donc la section si vous ne savez plus comment procéder.
 
+La seule distinction est que, puisque vous n'introduisez pas de _commit de fusion_ , il n'est pas nécessaire de faire un `commit` de vos résolutions. Exécutez simplement `add` les modifications, poussez vers _Staging Environment_ , puis exécutez `git rebase --continue`. Le conflit sera résolu dans le commit qui était appliqué.
+
+Comme pour la fusion, vous pouvez toujours arrêter et annuler tout ce que vous avez fait jusqu'à présent en exécutant `git rebase --abort`.
+
+## Mise à jour de l' environnement de développement avec les modifications à distance
+
+Jusqu'à présent, nous avons seulement appris à apporter et à partager des modifications.
+
+Cela correspond à ce que vous ferez si vous travaillez seul, mais il y aura généralement beaucoup de gens qui feront la même chose et nous voulons que les modifications soient déplacées du référentiel distant vers notre environnement de développement d' une manière ou d'une autre.
+
+Comme cela fait un moment, jetons un autre coup d'œil aux composants git :
 
