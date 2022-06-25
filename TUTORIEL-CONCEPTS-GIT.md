@@ -292,5 +292,88 @@ Si vous revenez à master( `git checkout master`) et exécutez `git merge change
 
 ![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/14.jpg)
 
+Le nouveau commit pousse les modifications que nous avons apportées à la branche `change_albert` vers _master_ .
+
+Comme vous vous en souvenez peut-être, les révisions dans git ne sont pas seulement un instantané de vos fichiers, mais contiennent également des informations sur leur origine. Chaque `commit` a un ou plusieurs commits parents. Notre nouveau commit de `merge` a pour parents le dernier commit de _master_ et le commit que nous avons fait pour la branche `change_albert`.
+
+## Résoudre les conflits
+
+Jusqu'à présent, nos changements n'ont pas interféré les uns avec les autres.
+
+Créons un conflit et résolvons-le.
+
+Créer et vérifier une nouvelle branche. Vous savez comment, mais essayez peut-être de l'utiliser `git checkout -b` pour vous faciliter la vie. J'ai appelé le mien `branche_de_gege`.
+
+Dans cette branche, nous allons modifier le `Gilbert.txt`. La première ligne devrait toujours être `Salut! Je suis Gilbert. J'espère que vous allez bien suis nouveau ici`. Remplacez ceci par `Salut! Je suis Gege. J'espère que vous allez bien suis nouveau ici`.
+
+Effectuez `commit` de votre modification et revenez ( ) à la `checkout` branche _master_ . Ici, nous allons changer la même ligne `Salut! Je suis Gilbert. J'espère que vous allez bien fut un temps ou j'étais ici. ` et effectuer un `commit` des changements.
+
+Il est maintenant temps un `merge` pour brancher la `branche_de_gege` avec _master_ . Lorsque vous essayez ceci, vous verrez le message suivant :
+
+```Shell
+Auto-merging Gilbert.txt
+CONFLICT (content): Merge conflict in Gilbert.txt
+Automatic merge failed; fix conflicts and then commit the result.
+```
+La même ligne a changé dans les deux branches, et git ne peut pas le gérer seul.
+
+Si vous exécutez `git status`, vous obtiendrez toutes les instructions utiles sur la façon de procéder.
+
+Tout d'abord, nous devons résoudre le conflit manuellement.
+
+> Pour un conflit facile comme celui-ci, votre éditeur de texte préféré fera très bien l'affaire. Pour fusionner des fichiers volumineux avec de nombreuses modifications, un outil plus puissant vous facilitera la vie, et je suppose que votre IDE préféré (dans mon cas c'est VSCODE) est livré avec des outils de contrôle de version et une belle vue pour la fusion.
+
+Si vous ouvrez Gilbert.txt, vous verrez quelque chose de similaire à ceci (j'ai tronqué tout ce que nous avons mis sur la deuxième ligne avant):
+
+```Shell
+<<<<<<< HEAD
+
+=======
+Salut! Je suis Gege. J'espère que vous allez bien suis nouveau ici.
+>>>>>>> branche_de_gege
+[... tout ce que vous mettez à la ligne 2]
+```
+En haut, vous voyez ce qui a changé dans Gilbert.txt le HEAD actuel. Ci-dessous, ce qui a changé dans la branche que nous fusionnons.
+
+Pour résoudre le conflit manuellement, il vous suffit d'avoir un contenu raisonnable et sans les lignes spéciales que git a introduites dans le fichier.
+
+Alors allez-y et changez le fichier en quelque chose comme ceci :
+
+```Shell
+Salut! Je suis gege. J'espère que vous allez bien fut un temps ou j'étais ici.
+[...]
+```
+À partir de là, ce que nous faisons est exactement ce que nous ferions pour tout changement. Nous le mettons en scène lorsque nous exécutons `add Gilbert.txt`, puis faisons le `commit`.
+
+Nous connaissons déjà le commit des modifications que nous avons apportées pour résoudre le conflit. C'est le _commit de fusion_ qui est toujours présent lors de la fusion.
+
+Si jamais vous vous retrouvez au milieu d'une résolution de conflit que vous ne voulez vraiment pas faire un `merge`, vous pouvez simplement annuler ( `abort`) en exécutant la commande `git merge --abort`.
+
+## Rebasage
+
+Git a un autre moyen propre d'intégrer les changements entre deux branches, qui s'appelle `rebase`.
+
+Nous nous souvenons encore qu'une branche est toujours basée sur une autre. Lorsque vous le créez, vous partez de quelque part.
+
+Dans notre exemple de fusion simple, nous sommes passés de _master_ à un commit spécifique, puis avons validé quelques modifications sur _master_ et la branche `change_albert`.
+
+Lorsqu'une branche s'écarte de celle sur laquelle elle est basée et que vous souhaitez fusionner les dernières modifications dans votre branche actuelle, `rebase` offre un moyen plus propre de le faire qu'un merge( `merge`).
+
+Comme nous l'avons vu, un `merge` introduit un _commit de fusion_ dans lequel les deux historiques sont à nouveau fusionnés.
+
+En termes simples, le rebasage ne change que le point d'histoire (le commit) sur lequel votre branche est basée.
+
+Pour essayer cela, commençons par vérifier à nouveau la branche _principale_ , puis créons une nouvelle branche basée sur celle-ci. J'ai nommé ma branche add_pierre, ajouté un nouveau fichier nommé Pierre.txt et l'ai validé avec le message 'Add Pierre'.
+
+Après le commit, revenez à _master_ , apportez une modification et validez. J'ai ajouté un peu plus de texte dans `Albert.txt`.
+
+Comme dans notre exemple de fusion, l'histoire de ces deux branches a divergé en un ancêtre commun, comme vous pouvez le voir dans le diagramme ci-dessous.
+
+
+
+
+
+
+
 
 
