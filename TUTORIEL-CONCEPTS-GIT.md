@@ -422,3 +422,7 @@ Cela correspond à ce que vous ferez si vous travaillez seul, mais il y aura gé
 
 Comme cela fait un moment, jetons un autre coup d'œil aux composants git :
 
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/1.png)
+
+Tout comme votre _environnement de développement_ , tous ceux qui travaillent sur le même code source ont le leur.
+
