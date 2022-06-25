@@ -288,7 +288,9 @@ Dans le diagramme ci-dessous, vous pouvez voir à quoi ressemble maintenant notr
 
 ![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/13.jpg)
 
+Si vous revenez à master( `git checkout master`) et exécutez `git merge change_albert`, une fusion rapide n'est pas possible. Au lieu de cela, votre éditeur de texte préféré s'ouvrira et vous permettra de modifier le message de validation de fusion que git est sur le point de créer pour rapprocher les deux branches. Vous pouvez simplement utiliser le message par défaut. Le diagramme ci-dessous montre l'état de notre historique git après la fusion ( `merge`).
 
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/14.jpg)
 
 
 
