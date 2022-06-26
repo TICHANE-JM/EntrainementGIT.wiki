@@ -438,5 +438,5 @@ Trouvez le bouton d'édition et effectuez une modification et validez celle-ci v
 
 ![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/18.png)
 
-
+Dans ce référentiel, j'ai ajouté une modification à distance au fichier `Albert.txt` sur une branche appelée `fetching_changes_sample`, mais dans votre version du référentiel, vous pouvez bien sûr simplement modifier le fichier sur `master`.
 
