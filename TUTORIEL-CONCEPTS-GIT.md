@@ -532,7 +532,15 @@ De plus, nous avons modifié le même fichier dans les deux commits pour introdu
 
 Lorsque vous exécutez `git pull`alors qu'il existe une différence entre _Local_ et _Remote Repository_ , la même chose se produit exactement lorsque vous exécutez `merge` à partir de 2 branches.
 
+En outre, vous pouvez considérer la relation entre les branches dans _Remote_ et celle dans le _référentiel local_ comme un cas particulier de création d'une branche au-dessus d'une autre. Une branche locale est basée sur l'état d'une branche dans Remote depuis la dernière fois que vous l'avez récupérée ( `fetch`).
 
+Dans cet esprit, les deux options dont vous disposez pour obtenir des modifications à distance ont beaucoup de sens :
+
+Lorsque vous exécutez , les `git pull` versions _Locale_ et _Distante_ d'une branche seront fusionnées ( `merge`). Comme la fusion de branches, cela introduira un commit de _fusion_ .
+
+Étant donné que toute branche locale est basée sur sa version distante respective , nous pouvons également l'exécuter avec `rebase`, de sorte que toutes les modifications que nous avons pu apporter localement apparaissent comme si elles étaient basées sur la dernière version disponible dans le _référentiel distant_ . Pour ce faire, nous pouvons utiliser `git pull --rebase` (ou l'abréviation `git pull -r`).
+
+Comme détaillé dans la section [Rebasage](https://github.com/TICHANE-JM/EntrainementGIT#rebasing) , il y a un avantage à conserver un historique linéaire propre, c'est pourquoi je recommande fortement que chaque fois que vous exécutez git pull, exécutez en tant que git pull -r.
 
 
 
