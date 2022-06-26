@@ -430,7 +430,7 @@ Tout comme votre _environnement de développement_ , tous ceux qui travaillent s
 
 Tous ces _environnements de développement_ ont leurs propres modifications de _travail_ et _mises en scène_ `committed` , qui sont à un moment mis dans le _référentiel local_ et enfin publié `pushed` vers le référentiel _distant_ .
 
-Pour notre exemple, nous utiliserons les outils en ligne proposés par GitHub , pour simuler quelqu'un d'autre apportant des modifications à la _télécommande_ pendant que nous travaillons.
+Pour notre exemple, nous utiliserons les outils en ligne proposés par GitHub , pour simuler quelqu'un d'autre apportant des modifications à la _remote_ pendant que nous travaillons.
 
 Accédez à votre dépôt fork sur [github.com](https://www.github.com) et ouvrez le fichier `Albert.txt`.
 
@@ -439,4 +439,16 @@ Trouvez le bouton d'édition et effectuez une modification et validez celle-ci v
 ![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/18.png)
 
 Dans ce référentiel, j'ai ajouté une modification à distance au fichier `Albert.txt` sur une branche appelée `fetching_changes_sample`, mais dans votre version du référentiel, vous pouvez bien sûr simplement modifier le fichier sur `master`.
+
+## Récupération des modifications
+
+Nous nous souvenons toujours que lorsque vous effectuez un `git push`, vous synchronisez les modifications apportées au _référentiel local_ dans le _référentiel distant_ .
+
+Pour obtenir les modifications apportées à la _remote_  dans votre _référentiel local_ , vous utilisez `git fetch`.
+
+Cela permet d'obtenir toutes les modifications sur le remote -donc les commits ainsi que les branches - dans votre _référentiel local_.
+
+Notez qu'à ce stade, les modifications ne sont pas encore intégrées dans les branches locales et donc dans le répertoire de travail et la zone de transit.
+
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/19.jpg)
 
