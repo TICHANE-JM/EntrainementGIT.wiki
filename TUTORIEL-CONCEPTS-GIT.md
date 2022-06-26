@@ -540,7 +540,44 @@ Lorsque vous exécutez , les `git pull` versions _Locale_ et _Distante_ d'une br
 
 Étant donné que toute branche locale est basée sur sa version distante respective , nous pouvons également l'exécuter avec `rebase`, de sorte que toutes les modifications que nous avons pu apporter localement apparaissent comme si elles étaient basées sur la dernière version disponible dans le _référentiel distant_ . Pour ce faire, nous pouvons utiliser `git pull --rebase` (ou l'abréviation `git pull -r`).
 
-Comme détaillé dans la section [Rebasage](https://github.com/TICHANE-JM/EntrainementGIT#rebasing) , il y a un avantage à conserver un historique linéaire propre, c'est pourquoi je recommande fortement que chaque fois que vous exécutez git pull, exécutez en tant que git pull -r.
+Comme détaillé dans la section [Rebasage](https://github.com/TICHANE-JM/EntrainementGIT#rebasage) , il y a un avantage à conserver un historique linéaire propre, c'est pourquoi je recommande fortement que chaque fois que vous exécutez `git pull`, exécutez en tant que `git pull -r`.
+
+> Vous pouvez également indiquer à git d'utiliser à la place de `rebase` la stratégie par défaut `merge` lors de l'exécution `git pull` , en définissant le  `pull.rebase` avec une commande comme celle-ci : `git config --global pull.rebase true`.
+
+Si vous n'avez pas déjà exécuté `git pull` lorsque je l'ai mentionné il y a quelques paragraphes, exécutons maintenant `git pull -r` pour obtenir les modifications à distance, ce qui donne l'impression que notre nouveau commit s'est produit après elles.
+
+Évidemment, comme dans une situation `rebase` normale (ou `merge`), vous devrez résoudre le conflit que nous avons introduit pour que le `git pull` se termine.
+
+## cueillette des cerises
+
+> Toutes nos félicitations! Vous avez atteint les fonctionnalités les plus avancées !
+> 
+> Vous comprenez maintenant comment utiliser toutes les commandes git typiques et, plus important encore, comment elles fonctionnent.
+> Nous espérons que cela rendra les concepts suivants beaucoup plus simples à comprendre que si je venais de vous dire quelles commandes taper.
+> Alors-y pour apprendre à s'engager avec `cherry-pick` !
+> Curiosité : La traduction de `cherry-pick` est cueillette de cerises.
+
+Dans les sections précédentes, vous vous rappelez encore à peu près comment `commit` est fait , n'est-ce pas ?
+
+Et comment vos commits sont-ils appliqués en tant que nouveaux commits, avec le même _ensemble de modifications_ et le même _message_ lorsque vous créez un `[Rebase](https://github.com/TICHANE-JM/EntrainementGIT#rebasage)` sur une branche ?
+
+Chaque fois que vous souhaitez simplement apporter des modifications à partir d'une branche et les appliquer à une autre branche, vous devez effectuer ces validations et les mettre sur votre branche avec `cherry-pick` .
+
+C'est exactement ce `git cherry-pick` qui vous permet de le faire avec des commits isolés ou avec un groupe de commits.
+
+Tout comme lors d'un `rebase`, cela placera les modifications de ces commits dans un nouveau commit sur votre branche actuelle.
+
+Examinons des exemples de chacun des  `cherry-pick` avec un ou plusieurs commits.
+
+La figure ci-dessous montre trois branches avant de faire quoi que ce soit. Supposons que nous voulions vraiment obtenir des modifications de la branche `add_pierre` dans la branche `change_albert`. Malheureusement, ils ne sont pas encore entrés dans master, nous ne pouvons donc pas simplement exécuter `rebase` master pour obtenir ces modifications (ainsi que d'autres modifications sur l'autre branche, que nous ne souhaitons peut-être même pas).
+
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/21.jpg)
+
+Faisons donc `git cherry-pick` commit _63fc421_ . La figure ci-dessous montre ce qui se passe lorsque nous exécutons `git cherry-pick 63fc421`
+
+
+
+
 
 
 
