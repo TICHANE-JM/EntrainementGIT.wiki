@@ -452,3 +452,24 @@ Notez qu'à ce stade, les modifications ne sont pas encore intégrées dans les 
 
 ![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/19.jpg)
 
+Si vous exécutez `git status` maintenant, vous verrez un autre excellent exemple de commandes git vous indiquant exactement ce qui se passe :
+
+```Shell
+git status
+On branch fetching_changes_sample
+Your branch is behind 'origin/fetching_changes_sample' by 1 commit, and can be fast-forwarded.
+(use "git pull" to update your local branch)
+```
+
+## Extraction des modifications
+
+Étant donné que nous n'avons aucun changement dans _working_ ou _staged_ , nous pouvons exécuter `git pull` maintenant pour obtenir les modifications du _référentiel_ distant dans notre espace de travail.
+
+> `Pulling` impliquera aussi implicitement le `fetch` de _Remote Repository_ , mais parfois c'est une bonne idée de faire `fetch` tout seul.
+> Par exemple, lorsque vous souhaitez synchroniser de nouvelles branches distantes ou lorsque vous souhaitez vous assurer que votre _référentiel local_ est à jour avant d'en faire un `git rebase` sur quelque chose comme `origin/master`.
+
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/20.jpg)
+
+
+
+
