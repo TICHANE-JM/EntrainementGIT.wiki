@@ -426,4 +426,12 @@ Comme cela fait un moment, jetons un autre coup d'œil aux composants git :
 
 Tout comme votre _environnement de développement_ , tous ceux qui travaillent sur le même code source ont le leur.
 
-![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/17.png)
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/17.jpg)
+
+Tous ces _environnements de développement_ ont leurs propres modifications de _travail_ et _mises en scène_ `committed` , qui sont à un moment mis dans le _référentiel local_ et enfin publié `pushed` vers le référentiel _distant_ .
+
+Pour notre exemple, nous utiliserons les outils en ligne proposés par GitHub , pour simuler quelqu'un d'autre apportant des modifications à la _télécommande_ pendant que nous travaillons.
+
+Accédez à votre dépôt fork sur [github.com](https://www.github.com) et ouvrez le fichier `Albert.txt`.
+
+
