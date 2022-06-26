@@ -470,6 +470,70 @@ Your branch is behind 'origin/fetching_changes_sample' by 1 commit, and can be f
 
 ![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/20.jpg)
 
+Avant de tirer ( `pull`), modifions un fichier localement pour voir ce qui se passe.
+
+Modifions le fichier Albert.txt dans notre _répertoire de travail_ !
+
+Maintenant, si vous essayez de créer un `git pull`, vous verrez l'erreur suivante :
+
+```Shell
+git pull
+Updating df3ad1d..418e6f0
+error: Your local changes to the following files would be overwritten by merge:
+Albert.txt
+Please commit your changes or stash them before you merge.
+Aborting
+```
+Vous ne pouvez pas exécuter `pull` tant qu'il y a des modifications dans les fichiers du _répertoire de travail_ qui sont également modifiées par les validations que vous extrayez ( `pull`).
+
+Bien qu'une solution consiste à les ajouter ( `add`) à l'_environnement de staging_ et à créer le `commit` , c'est le bon moment pour en savoir plus sur un autre excellent outil, le `git stash` .
+
+## Masquer les modifications (Stash)
+
+Si, à tout moment, vous avez des modifications locales que vous ne souhaitez pas encore valider ou si vous souhaitez les stocker quelque part tout en essayant de résoudre un problème d'une manière différente, vous pouvez masquer ces modifications.
+
+Un `git stash` est essentiellement une pile de modifications sur laquelle vous stockez toutes les modifications apportées au répertoire de travail .
+
+Les commandes que vous utiliserez le plus sont `git stash`, qui stocke toutes les modifications apportées au _répertoire de travail_ (masquées), et `git stash pop`, qui prend la dernière modification stockée et l'applique à nouveau au _répertoire de travail_ .
+
+Tout comme les commandes de pile dont il porte le nom, `git stash pop` supprime la dernière modification stockée avant de l'appliquer à nouveau.
+Si vous souhaitez conserver les modifications stockées, vous pouvez utiliser `git stash apply`, qui ne les supprime pas de la réserve avant de les appliquer.
+
+Pour inspecter votre état actuel `stash`, vous pouvez utiliser `git stash list` pour répertorier les entrés individuelles et `git stash show` pour afficher les modifications apportées à la dernière entrée sur le `stash`.
+
+> Une autre commande pratique est `git stash branch {BRANCH NAME}`, qui crée une branche, à partir de HEAD au moment où vous avez stocké les modifications, et applique les modifications stockées à cette branche.
+
+maintenant que nous connaissons `git stash`, exécutons le pour supprimer nos modifications locales faites à `Albert.txt` du _répertoire de travail_, afin que nous puissions continuer et extraire ( `git pull` ) les modifications que nous avons apportées à partir de Github .
+
+Après cela, exécutons `git stash pop` pour récupérer les modifications. Parce que le commit que nous récupérons et le changement que nous masquons ( `stash` ) modifient `Albert.txt`, vous devrez résoudre le conflit de la même manière que vous le feriez avec `merge` ou `rebase`. Une fois terminé, ajoutez ( `add` ) et _validez_ la modification.
+
+## Tirer avec des conflits
+
+Maintenant que nous comprenons comment récupérer ( `fetch`) et extraire ( `pull`) les modifications à distance dans _notre environnement de développement_ , il est temps de créer des conflits !
+
+Ne faites pas `push` à partir du commit qui a changé `Albert.txt` et revenez à votre _référentiel distant_ sur [github.com](https://www.github.com/) .
+
+Là, nous allons changer `Albert.txt` à nouveau et valider le changement.
+
+Il y a maintenant deux conflits entre nos dépôts _locaux_ et _distants_ .
+
+N'oubliez pas de faire un `git fetch` pour voir le remote changer sans la tirer ( `pull`) tout de suite.
+
+Si vous exécutez `git status`, vous verrez que les deux branches ont un commit différent de l'autre.
+
+```Shell
+git status
+On branch fetching_changes_sample
+Your branch and 'origin/fetching_changes_sample' have diverged,
+and have 1 and 1 different commits each, respectively.
+  (use "git pull" to merge the remote branch into yours)
+```
+De plus, nous avons modifié le même fichier dans les deux commits pour introduire un conflit `merge` que nous devrons résoudre.
+
+Lorsque vous exécutez `git pull`alors qu'il existe une différence entre _Local_ et _Remote Repository_ , la même chose se produit exactement lorsque vous exécutez `merge` à partir de 2 branches.
+
+
+
 
 
 
