@@ -434,4 +434,9 @@ Pour notre exemple, nous utiliserons les outils en ligne proposés par GitHub , 
 
 Accédez à votre dépôt fork sur [github.com](https://www.github.com) et ouvrez le fichier `Albert.txt`.
 
+Trouvez le bouton d'édition et effectuez une modification et validez celle-ci via le site Web.
+
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/18.png)
+
+
 
