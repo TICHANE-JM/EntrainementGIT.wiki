@@ -587,6 +587,250 @@ La figure ci-dessous montre un `cherry-pick` d'un ensemble de commits plutôt qu
 
 ![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/23.jpg)
 
+## Réécrire l'histoire
 
+> Je me répète maintenant, mais vous vous souvenez encore de `rebase` assez bien, n'est-ce pas ? Sinon, revenez rapidement à cette section, avant de continuer ici, car nous utiliserons ce que nous savons déjà pour apprendre comment changer l'histoire !
 
+Comme vous le savez, un `commit` contient essentiellement vos modifications, un message et quelques autres choses.
+L'historique d'une branche est constitué de tous ses commits.
+
+Mais disons que vous venez de faire un `commit` et que vous avez ensuite remarqué que vous avez oublié d'ajouter un fichier ou que vous avez fait une faute de frappe et que le changement vous a laissé avec un code bogué.
+
+Nous allons brièvement examiner deux choses que nous pourrions faire pour résoudre ce problème et donner l'impression que cela ne s'est jamais produit.
+
+Passons à une nouvelle branche avec `git checkout -b rewrite_history`.
+
+Maintenant, apportez quelques modifications à `Albert.txt` puis `Gilbert.txt` exécutez `git add Albert.txt`.
+
+Ensuite, faites un `git commit` et utilisez un message comme "C'est l'histoire" et vous avez terminé.
+
+Attends, j'ai dit qu'on avait fini ? Non, vous verrez clairement que nous avons fait quelques erreurs ici :
+* Nous avons oublié d'ajouter les changements de Gilbert.txt
+* Nous n'avons pas écrit un bon message de commit
+
+## Changer le dernier commit (Amend)
+
+Une façon de corriger les deux éléments à la fois serait de changer ( `amend`) le commit que nous venons de faire.
+
+Changer le dernier commit fonctionne essentiellement comme pour en créer un nouveau.
+
+Avant de faire quoi que ce soit, jetez un œil à votre dernier commit, avec `git show {COMMIT}`. Mettez le hash de validation (que vous verrez probablement encore sur votre ligne de commande lorsque vous aurez exécuté `git commit` ou un `git log`), ou simplement _HEAD_ .
+
+Comme pour `git log`, vous verrez le message, l'auteur, la date et bien sûr les changements.
+
+Changeons maintenant ( `amend`) ce que nous avons fait dans ce commit.
+
+Exécutez `git add Gilbert.txt` pour pousser les modifications vers la _zone de transit_ , puis `git commit --amend`.
+
+Ce qui se passe ensuite est le déploiement du commit, les nouvelles modifications de la _zone_ de préparation ajoutées au commit existant et l'ouverture de l'éditeur de message de commit.
+
+Dans l'éditeur, vous verrez le message de validation précédent. N'hésitez pas à le changer pour quelque chose de mieux.
+
+Une fois que vous avez terminé, jetez un œil au dernier commit avec `git show HEAD`.
+
+Comme vous vous en doutez, le hachage de validation est différent. Le commit d'origine a disparu, et à sa place se trouve un nouveau, avec les modifications combinées et le nouveau message de commit.
+
+> Notez que les autres données de validation, telles que l'auteur et la date, ne sont pas modifiées par rapport à la validation d'origine. Vous pouvez également jouer avec eux si vous le souhaitez vraiment, en utilisant les indicateurs supplémentaires `--author={AUTHOR}` et `--date={DATE}`lors du changement.
+
+Toutes nos félicitations ! Vous venez de réécrire l'histoire pour la première fois !
+
+## Rebasage interactif
+
+Généralement, lorsque nous exécutons `git rebase`, nous faisons `rebase` sur une branche. Lorsque nous faisons quelque chose comme `git rebase origin/master`, ce qui se passe réellement est une rebase dans le _HEAD_ de cette branche.
+
+En fait, si nous le voulions, nous pourrions faire un `rebase` sur n'importe quel commit.
+
+> N'oubliez pas qu'un commit contient des informations sur l'historique qui l'a précédé.
+
+Comme beaucoup d'autres commandes, `git rebase` a un mode interactif .
+
+Contrairement à la plupart des autres, `rebase` _interactif_ est quelque chose que vous utiliserez probablement beaucoup, car il vous permet de modifier l'historique autant que vous le souhaitez.
+
+Surtout si vous suivez un workflow faisant de nombreux petits commits de vos modifications, ce qui vous permettra de revenir facilement en arrière si vous faites une erreur, `rebase` interactif sera votre plus proche allié.
+
+Assez parlé ! Agissons !
+
+Retournez à votre branche principale et créez une nouvelle branche avec `git checkout` sur laquelle nous pourrons travailler.
+
+Comme précédemment, nous allons apporter quelques modifications à `Albert.txt` puis `Gilbert.txt` exécuter `git add Albert.txt`.
+
+Ensuite, faites un `git commit` utilisant un message comme "Ajouter du texte sur Albert".
+
+Maintenant, au lieu de changer ce commit, exécutez `git add Gilbert.txt` et `git commit`. Comme message, j'ai utilisé "Ajouter Gilbert.txt".
+
+Et pour rendre les choses plus intéressantes, nous allons faire un autre changement à `Albert.txt`, où nous ferons `git add` et `git commit`. Comme message, j'ai utilisé "Ajouter plus de texte à Albert".
+
+Si nous analysons maintenant l'historique de la branche avec `git log` (ou juste un coup d'œil rapide, de préférence avec `git log --oneline` ), nous verrons nos trois commits au-dessus de tout ce qui se trouve dans votre _master_ .
+
+Pour moi ça ressemble à ça :
+
+```Shell
+> git log --oneline
+0b22064 (HEAD -> interactiveRebase) Ajouter plus de texte à Albert
+062ef13 Ajouter Gilbert.txt
+9e06fca Ajouter du texte dans Albert
+df3ad1d (origin/master, origin/HEAD, master) Ajouter Alice
+800a947 Ajouter le texte du tutoriel
+```
+Il y a deux choses que nous voudrions corriger à ce sujet, qui dans le but d'apprendre différentes choses seront un peu différentes que dans la section précédente sur `amend` :
+
+* Mettez les deux modifications `Albert.txt` dans un seul commit
+* Nommez les choses de manière cohérente et supprimez le _.txt_ du message à propos de `Gilbert.txt`
+
+Pour changer les trois nouveaux commits, nous voulons rebaser le commit avant eux. Ce commit pour moi est `df3ad1d`, mais nous pouvons aussi le référencer comme le troisième commit du _HEAD_ actuel comme `HEAD~3`
+
+Pour démarrer un `rebase` interactif , nous utilisons `git rebase -i {COMMIT}`, alors exécutons `git rebase -i HEAD~3`
+
+Ce que vous verrez est l'éditeur de votre choix montrant quelque chose comme ceci :
+
+```Shell
+pick 9e06fca Ajouter du texte dans Albert
+pick 062ef13 Ajouter Gilbert.txt
+pick 0b22064 Ajouter plus de texte à Albert
+
+# Rebase df3ad1d..0b22064 onto df3ad1d (3 commands)
+#
+# Commands:
+# p, pick = use commit
+# r, reword = use commit, but edit the commit message
+# e, edit = use commit, but stop for amending
+# s, squash = use commit, but meld into previous commit
+# f, fixup = like "squash", but discard this commit's log message
+# x, exec = run command (the rest of the line) using shell
+# d, drop = remove commit
+#
+# These lines can be re-ordered; they are executed from top to bottom.
+#
+# If you remove a line here THAT COMMIT WILL BE LOST.
+#
+# However, if you remove everything, the rebase will be aborted.
+#
+# Note that empty commits are commented out
+```
+
+Notez que `git` explique toujours tout ce que vous pouvez faire lorsque vous appelez la commande.
+
+Les commandes ( _Commandes_) que vous êtes le plus susceptible d'utiliser sont `reword`, `squash` et `drop`. (Et `pick`, mais celui-ci est là par défaut)
+
+Prenez un moment pour réfléchir à ce que vous voyez et à ce que nous allons utiliser pour atteindre nos deux objectifs ci-dessus. J'attends...
+Vous avez un plan ? ... parfait !!
+
+Avant de commencer à apporter des modifications, prenez note du fait que les commits sont répertoriés du plus ancien au plus récent, et donc dans le sens opposé de la sortie `git log`.
+
+Je vais commencer par le changement facile et m'assurer que nous pouvons changer le message de validation du milieu.
+
+```Shell
+pick 9e06fca Ajouter du texte dans Albert
+reword 062ef13 Ajouter Gilbert.txt
+pick 0b22064 Ajouter plus de texte à Albert
+
+# Rebase df3ad1d..0b22064 onto df3ad1d (3 commands)
+[...]
+```
+
+Passons maintenant aux deux modifications `Albert.txt` en un seul commit.
+
+Évidemment, ce que nous voulons faire est `squash`, de (compresser) le dernier des deux commits dans le premier, alors mettons cette commande à la place de `pick` du deuxième commit en changeant `Albert.txt`. Pour moi, dans l'exemple, il s'agit de _0b22064_ .
+
+```Shell
+pick 9e06fca Ajouter du texte dans Albert
+reword 062ef13 Ajouter Gilbert.txt
+squash 0b22064 Ajouter plus de texte à Albert
+
+# Rebase df3ad1d..0b22064 onto df3ad1d (3 commands)
+[...]
+```
+Nous avons terminé? Est ce cela que nous voulons?
+
+Ce n'est pas le cas, n'est-ce pas ? Comme nous le disent les commentaires dans le fichier :
+
+```Shell
+# s, squash = use commit, but meld into previous commit
+```
+Donc, ce que nous avons fait jusqu'à présent fusionnera les modifications du deuxième commit d'Albert avec le commit de Gilbert. Ce n'est pas ce que nous voulons.
+
+Une autre chose puissante que nous pouvons faire dans un `rebase` interactif est de changer l'ordre des commits.
+
+Si vous avez lu attentivement ce que disaient les commentaires, vous savez déjà comment faire : Déplacez simplement les lignes !
+
+Heureusement, vous êtes dans votre éditeur de texte préféré, alors allez-y et déplacez le deuxième commit Albert juste après le premier.
+
+```Shell
+pick 9e06fca Ajouter du texte dans Albert
+squash 0b22064Ajouter plus de texte à Albert
+reword 062ef13 Ajouter Gilbert.txt
+
+# Rebase df3ad1d..0b22064 onto df3ad1d (3 commands)
+[...]
+```
+
+Cela devrait fonctionner, alors fermez l'éditeur et dites à `git` de commencer à exécuter les commandes.
+
+Ce qui se passe ensuite est un `rebase` normal : en commençant par le commit que vous avez référencé au début, chacun des commits que vous avez listés sera appliqué l'un après l'autre.
+
+> À ce stade, cela ne se produira pas, mais lorsque vous réorganisez les modifications de code, vous pouvez entrer en conflit pendant le rebase. Après tout, vous avez peut-être mélangé les modifications que vous développiez.
+>
+> [Résolvez](https://github.com/TICHANE-JM/EntrainementGIT#Resoudre-les-conflits)-les simplement comme vous le feriez normalement.
+
+Après avoir appliqué le premier commit, l'éditeur s'ouvrira et vous permettra de mettre un nouveau message pour le commit combinant les changements dans Albert.txt. J'ai jeté le texte des deux commits et mis "Ajouter plusieurs textes importants dans Albert".
+
+Après avoir fermé l'éditeur pour terminer le commit, il s'ouvrira à nouveau pour vous permettre de modifier le message de commit `Ajouter Gilbert.txt`. Supprimez le ".txt" et continuez à fermer l'éditeur.
+
+C'est ça! Vous avez encore réécrit l'histoire. Cette fois beaucoup plus substantiellement que lorsque nous l'utilisions `amend`!
+
+Si vous regardez le `git log` à nouveau, vous verrez qu'il y a deux nouveaux commits au lieu des trois que nous avions auparavant. Mais maintenant vous êtes habitué à ce que les `rebase` font des commits et vous vous y attendiez.
+
+```Shell
+> git log --oneline
+105177b (HEAD -> interactiveRebase) Ajouter Gilbert
+ed78fa1 Ajouter plusieurs textes importants dans Albert
+df3ad1d (origin/master, origin/HEAD, master) Ajouter Alice
+800a947 Ajouter le texte du tutoriel
+```
+
+## L'histoire publique, pourquoi il ne faut pas la réécrire et comment le faire en toute sécurité
+
+Comme indiqué précédemment, la modification de l'historique est une partie extrêmement utile de tout flux de travail qui implique de faire de nombreux petits commits pendant que vous travaillez.
+
+Bien que tous les petits changements atomiques vous permettent, par exemple, de vérifier très facilement qu'à chaque changement, votre suite de tests passe toujours et si ce n'est pas le cas, supprimez ou modifiez uniquement ces changements spécifiques, les 100 commits que vous avez faits pour écrire `HelloWorld.py` sont probablement pas quelque chose que vous voulez partager avec les gens.
+
+Ce que vous voulez probablement partager avec eux, ce sont des changements bien formés, avec de beaux messages de validation, indiquant à vos collègues ce que vous avez fait pour quelle raison.
+
+Tant que tous ces petits commits n'existent que dans votre environnement de développement , vous pouvez parfaitement en créer un `git rebase -i`et modifier l'historique à votre guise.
+
+Les choses deviennent problématiques lorsqu'il s'agit de changer l'_histoire publique_ . Cela signifie tout ce qui est déjà arrivé dans le _référentiel distant_ .
+
+À ce moment-là, c'est devenu public et les branches d'autres personnes peuvent s'appuyer sur cette histoire. Cela vous donne vraiment envie de ne pas déranger.
+
+Le conseil habituel est "ne jamais réécrire l'histoire publique!" et pendant que je le répète ici, je dois admettre qu'il existe un nombre décent de cas où vous pouvez encore réécrire l'_histoire publique_ .
+
+Dans tous ces cas, l'histoire n'est pas « vraiment » publique. Vous ne voulez certainement pas réécrire l'historique dans la branche _master_ d'un projet open source, ou quelque chose comme la branche _release_ de votre entreprise .
+
+Là où vous voudrez peut-être réécrire l'historique, ce sont les branches que vous avez poussées ( `push`) juste pour les partager avec quelques collègues.
+
+Vous développez peut-être du tronc, mais vous voulez partager quelque chose qui n'est pas encore compilé, donc évidemment vous ne voulez pas le pousser consciemment dans la branche principale. Ou vous pouvez avoir un flux de travail dans lequel vous partagez une branche de fonctionnalité.
+
+Surtout avec les branches de fonctionnalités, j'espère que vous ferez un `rebase` souvent dans le _master_ actuel . Mais, comme nous le savons, un `git rebase`ajoute les commits de nos branches car les nouveaux commits sont basés sur ce sur quoi nous les basons. Cela réécrit l'histoire. Et dans le cas d'une branche de fonctionnalité partagée, elle réécrit l' _histoire publique_ .
+
+Alors, que devons-nous faire si nous suivons le mantra "Ne jamais réécrire l'histoire publique" ?
+
+Ne jamais rebaser notre branche et s'attendre à ce qu'elle fusionne toujours avec _master_ à la fin ?
+
+Vous n'utilisez pas les branches de fonctionnalités partagées ?
+
+Certes, la seconde est en fait une réponse raisonnable, mais vous ne pouvez toujours pas le faire. Ainsi, la seule chose que vous pouvez faire est d'accepter de réécrire l' historique public et de pousser ( `push`) l'historique modifié vers le _référentiel distant_ .
+
+Si vous faites un `git push`, vous serez averti que vous n'êtes pas autorisé à le faire, car votre succursale locale a divergé du _distant_ .
+
+Vous devrez forcer ( `force`) pousser les modifications et remplacer le remote par votre version locale.
+
+Comme je l'ai souligné de manière suggestive, vous êtes probablement prêt à l'essayer `git push --force` dès maintenant. Vous ne devriez vraiment pas faire cela si vous voulez réécrire l'histoire publique en toute sécurité !
+
+Vous feriez bien mieux d'utiliser le frère plus prudent du `--force`, `--force-with-lease` !
+
+`--force-with-lease` vérifiera que votre version locale de la branche distante et la version distante actuelle correspondent, avant de faire le `push`.
+
+Avec cela, vous pouvez garantir que vous n'effacerez pas accidentellement les modifications que quelqu'un aurait pu apporter avec un `push` pendant que vous réécriviez l'historique !
+
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/24.jpg)
 
