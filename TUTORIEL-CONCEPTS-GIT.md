@@ -577,7 +577,15 @@ Faisons donc `git cherry-pick` commit _63fc421_ . La figure ci-dessous montre ce
 
 ![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/22.jpg)
 
+Comme vous pouvez le voir, un nouveau commit avec les changements que nous voulions apparaît sur la branche.
 
+> À ce stade, notez que, comme tout autre type de changement de branche que nous avons vu auparavant, tout conflit survenant lors d'un changement de branche `cherry-pick` devra être résolu par nous-même avant que la commande puisse être exécutée.
+>
+> Comme toutes les autres commandes, vous pouvez continuer ( `--continue`) un `cherry-pick` lors de la résolution de conflits, ou abandonner ( `--abort`) la commande complètement.
+
+La figure ci-dessous montre un `cherry-pick` d'un ensemble de commits plutôt qu'un seul. Vous pouvez simplement le faire en appelant la commande au format `git cherry-pick <from>..<to>` ou, dans notre exemple ci-dessous, en tant que `git cherry-pick 0cfc1d2..41fbfa7`.
+
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/23.jpg)
 
 
 
