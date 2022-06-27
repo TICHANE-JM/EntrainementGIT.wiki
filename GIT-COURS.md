@@ -34,6 +34,22 @@ d’écraser des fichiers que vous vouliez conserver.
 Pour traiter ce problème, les programmeurs ont développé il y a longtemps des VCS locaux qui
 utilisaient une base de données simple pour conserver les modifications d’un fichier.
 
+![Figure1](https://github.com/TICHANE-JM/EntrainementGIT/blob/7878f74c35b6bc2494f3df32c2b1d48ea8de07fe/image/fig1.png)
 
+Un des systèmes les plus populaires était RCS, qui est encore distribué avec de nombreux systèmes
+d’exploitation aujourd’hui. Cet outil fonctionne en conservant des ensembles de patchs (c’est-à-dire
+la différence entre les fichiers) d’une version à l’autre dans un format spécial sur disque ; il peut
+alors restituer l’état de n’importe quel fichier à n’importe quel instant en ajoutant toutes les
+différences.
 
+## Les systèmes de gestion de version centralisés
+
+Le problème majeur que les gens rencontrent est qu’ils ont besoin de collaborer avec des
+développeurs sur d’autres ordinateurs. Pour traiter ce problème, les systèmes de gestion de version
+centralisés (CVCS en anglais pour Centralized Version Control Systems) furent développés. Ces
+systèmes tels que CVS, Subversion, et Perforce, mettent en place un serveur central qui contient
+tous les fichiers sous gestion de version, et des clients qui peuvent extraire les fichiers de ce dépôt
+central. Pendant de nombreuses années, cela a été le standard pour la gestion de version.
+
+![image](https://user-images.githubusercontent.com/107214400/175953433-31ae5c8d-c1b5-44e7-8770-c0e58f72bc2e.png)
 
