@@ -834,3 +834,66 @@ Avec cela, vous pouvez garantir que vous n'effacerez pas accidentellement les mo
 
 ![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/24.jpg)
 
+Et sur cette note, je vous laisse avec un mantra légèrement modifié :
+
+_Ne réécrivez pas l'histoire publique à moins d'être sûr de ce que vous faites. Et si vous le faites, soyez en sécurité et forcez-avec-bail._
+
+## lire l'histoire
+
+Connaissant les différences entre les zones de votre _environnement de développement_ - en particulier le _référentiel local_ - et le fonctionnement des commits et de l'historique, en créer un `rebase` ne devrait pas vous faire trop peur.
+
+Pourtant, parfois, les choses tournent mal. Vous en avez peut-être créé un `rebase` et accepté accidentellement la mauvaise version du fichier lors de la résolution d'un conflit.
+
+Désormais, au lieu de la fonctionnalité que vous avez ajoutée, seuls vos collègues ont ajouté la ligne de connexion à un fichier.
+
+Heureusement `git` est de votre côté car il dispose d'une fonctionnalité de sécurité intégrée appelée _Journaux de référence_ , également connue sous le nom de `reflog`.
+
+Chaque fois qu'une _référence_ telle que la pointe d'une branche est mise à jour dans votre _référentiel local_ , une entrée dans le _journal de référence_ est ajoutée.
+
+Il y a donc un enregistrement à chaque fois que vous créez un `commit`, mais aussi lorsque vous réinitialisez ( `reset`) ou déplacez le `HEAD` etc.
+
+Après avoir lu ce tutoriel jusqu'à présent, vous voyez à quel point cela peut être utile lorsque nous bousillons un `rebase` , n'est-ce pas ?
+
+Nous savons qu'un `rebase` déplace le `HEAD` de notre branche au point où nous le basons et applique les modifications. Un `rebase` interactif fonctionne de la même manière, mais peut faire des choses avec ces commits comme les _écraser_ ou les _reformuler_ . 
+
+Si vous n'êtes pas déjà sur la branche où nous [pratiquons le rebasage interactif](https://github.com/TICHANE-JM/EntrainementGIT#rebasage-interactif) , revenez-y car nous sommes sur le point de pratiquer un peu plus dessus.
+
+Jetons un coup d'œil à `reflog` certaines des choses que nous avons faites dans cette branche - vous l'avez deviné comment - en cours d'exécution de `git reflog`.
+
+Vous verrez probablement beaucoup d'informations dans la sortie, mais les premières lignes en haut devraient ressembler à ceci :
+
+```Shell
+> git reflog
+105177b (HEAD -> interactiveRebase) HEAD@{0}: rebase -i (finish): returning to refs/heads/interactiveRebase
+105177b (HEAD -> interactiveRebase) HEAD@{1}: rebase -i (reword): Ajouter GIlbert
+ed78fa1 HEAD@{2}: rebase -i (squash): Ajouter plusieurs textes importants dans Albert
+9e06fca HEAD@{3}: rebase -i (start): checkout HEAD~3
+0b22064 HEAD@{4}: commit: Ajouter plus de texte à Albert
+062ef13 HEAD@{5}: commit: Ajouter Gilbert.txt
+9e06fca HEAD@{6}: commit: Ajouter du texte  Albert
+df3ad1d (origin/master, origin/HEAD, master) HEAD@{7}: checkout: moving from master to interactiveRebase
+```
+
+C'est ici. Tout ce que nous avons fait, du passage à la branche à `rebase`.
+
+C'est vraiment cool de voir tout ce qu'on a fait, mais inutile en soi si on s'est trompé quelque part, s'il n'y avait pas les références au début de chaque ligne.
+
+Si vous comparez la sortie de `reflog` avec la dernière fois que nous avons examiné `log`, vous verrez ces points liés aux références de validation, et nous pouvons les utiliser de cette façon.
+
+Disons que nous ne voulions vraiment pas faire le rebase. Comment se débarrasser des changements apportés ?
+
+Nous déplaçons le `HEAD` au point avant `rebase` celui qui a commencé par un `git reset 0b22064`.
+
+> `0b22064` est le commit avant `rebase` dans mon cas. Plus généralement, vous pouvez également vous y référer en tant que _HEAD_ si il y a quatre changements via `HEAD@{4}`. Notez que si vous avez basculé entre les branches ou fait autre chose qui crée une entrée de journal, vous pouvez avoir un nombre plus élevé ici.
+
+Si vous regardez `log` maintenant, vous verrez l'état d'origine avec trois commits individuels restaurés.
+
+Mais disons que maintenant nous nous rendons compte que ce n'est pas ce que nous voulions. C'est bien `rebase` mais nous n'aimons tout simplement pas la façon dont nous avons modifié le message de validation de Gilbert.
+
+Nous pourrions simplement en faire un autre `rebase -i` dans l'état actuel, tout comme nous l'avons fait à l'origine.
+
+Ou nous utilisons le reflog et revenons après le rebase et changeons le commit à partir de là avec `amend`.
+
+Mais maintenant que vous savez comment faire cela, je vous laisse essayer par vous-même. De plus, vous savez également qu'il existe un moyen avec `reflog` d'annuler la plupart des choses que vous pourriez finir par faire par erreur.
+
+J'espère que ce Wiki vous aura bien démontrer le fonctionnement de GIT !!
