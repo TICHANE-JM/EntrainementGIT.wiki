@@ -575,7 +575,7 @@ La figure ci-dessous montre trois branches avant de faire quoi que ce soit. Supp
 
 Faisons donc `git cherry-pick` commit _63fc421_ . La figure ci-dessous montre ce qui se passe lorsque nous exécutons `git cherry-pick 63fc421`
 
-
+![This is an image](https://github.com/TICHANE-JM/EntrainementGIT/blob/main/image/22.jpg)
 
 
 
